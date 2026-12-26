@@ -49,7 +49,7 @@ WINDOWS = os.name == "nt"
 # checkout is never changed, only checked: it must contain this commit (a
 # later one on the same branch is fine).
 TOOLKIT_URL = os.environ.get("TOOLKIT_URL", "https://github.com/WNBDEV/xboxrecomp.git")
-TOOLKIT_COMMIT = "70f8724d8b42366a3f066732f21b4d537b60f25a"
+TOOLKIT_COMMIT = "63ccec68cd48dadcf1736ab0c91e7c6525120a72"
 
 # The release everything here was made against: Alter Echo, NTSC, version 1.
 # The function list, the fixes and the addresses in the notes are specific to
