@@ -80,10 +80,13 @@ tools listed there.
 > If you try it, please [report](#reporting-a-problem) how it went, whether it
 > worked or not.
 
-1. **Download `AlterEchoInstaller.exe`** from the
-   [Releases page](https://github.com/WNBDEV/alter-echo-recomp/releases).
-2. **Run it.** Windows may say "Windows protected your PC", because the
-   installer is not signed: click **More info**, then **Run anyway**.
+1. **Download `AlterEchoInstaller.zip`** from the
+   [Releases page](https://github.com/WNBDEV/alter-echo-recomp/releases) and
+   unzip it: right-click it and choose **Extract All**.
+2. **Run `Install Alter Echo`** from the unzipped folder. Windows may warn you,
+   because it came from the internet: click **Run**, or **More info** and then
+   **Run anyway**. It is a short script you can open in Notepad, and the only
+   programs in the download are Python's own, which are signed.
 3. **Choose an install folder and your disc image** (or the folder of
    extracted game files) when it asks.
 4. **Wait while it builds** (15-30 minutes; a console window shows the
@@ -379,6 +382,13 @@ misspelled; compare it with `settings.example.ini`.
 **Nothing happens on Windows.** Look in `logs\` for the newest
 `run-<date>-<time>.txt` and [report it](#reporting-a-problem): Windows support
 is new and every report helps.
+
+**An antivirus flags the Windows installer.** Check that the SHA-256 of
+`AlterEchoInstaller.zip` matches the one in the release notes
+(`certutil -hashfile AlterEchoInstaller.zip SHA256`). If it doesn't, delete the
+file. If it does, it is the file published here, and please
+[report](#reporting-a-problem) which antivirus it was. Up to 1.2.0 the
+installer was an unsigned `.exe`, which several scanners took for malware.
 
 **The installer stopped.** `install.log` in the install folder has everything
 it printed; the last lines say why. [Report it](#reporting-a-problem) with

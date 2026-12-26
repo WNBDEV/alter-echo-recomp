@@ -1,4 +1,5 @@
-"""The second half of AlterEchoInstaller.exe, run with the Python it unpacked.
+"""The second half of the Windows installer: install_windows.py runs it with the
+Python it copied to the install folder.
 
     python.exe bootstrap.py <install folder> <disc image>
 
@@ -118,6 +119,9 @@ def fix_gcc_specs(mingw):
 
 def main():
     global LOG
+    # With the output sent to a file, not a console, a character its encoding
+    # lacks (the compiler quotes source lines) must not stop the install.
+    sys.stdout.reconfigure(errors="replace")
     if len(sys.argv) < 3:
         print("usage: python.exe bootstrap.py <install folder> <disc image>")
         sys.exit(2)

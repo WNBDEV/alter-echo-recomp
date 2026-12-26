@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Build the installers (on Linux, with MinGW-w64 for the Windows one).
+"""Build the installers (on Linux).
 
     python3 installer/make_installer.py [--worktree]
 
-dist/AlterEchoInstaller.exe is installer/installer.c compiled, with a payload
-appended:
+dist/AlterEchoInstaller.zip, for Windows, is "Install Alter Echo.bat" and a
+folder, files/. It has no program of ours in it, only Python's own signed ones,
+because virus scanners distrust unsigned installers:
 
+    install_windows.py   installer/install_windows.py, which the .bat runs
     python/              Python's embeddable package for Windows (pinned below)
     alter-echo-recomp/   this project at HEAD (--worktree: the working tree,
                          tracked and new files, for testing before a commit)
@@ -26,7 +28,6 @@ import io
 import os
 import re
 import shutil
-import struct
 import subprocess
 import sys
 import tarfile
@@ -135,33 +136,25 @@ def toolkit_commit():
     return m.group(1)
 
 
-def compile_stub():
-    stub = os.path.join(OUT, "stub.exe")
-    subprocess.run(["x86_64-w64-mingw32-gcc", "-O2", "-municode", "-mwindows", "-s",
-                    os.path.join(P, "installer", "installer.c"), "-o", stub,
-                    "-lcomdlg32", "-lshell32", "-lole32", "-luuid"], check=True)
-    with open(stub, "rb") as f:
-        return f.read()
-
-
 def windows_installer(project, toolkit):
     files = python_embed()
     for name, data in list(project.items()) + list(toolkit.items()):
         if name.endswith(".bat"):
             data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         files[name] = data
-    with open(os.path.join(P, "installer", "bootstrap.py"), "rb") as f:
-        files["bootstrap.py"] = f.read()
+    for name in ("bootstrap.py", "install_windows.py"):
+        with open(os.path.join(P, "installer", name), "rb") as f:
+            files[name] = f.read()
+    with open(os.path.join(P, "installer", "Install Alter Echo.bat"), "rb") as f:
+        bat = f.read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
 
-    stub = compile_stub()
-    out = os.path.join(DIST, "AlterEchoInstaller.exe")
-    with open(out, "wb") as f:
-        f.write(stub)
-        for name in sorted(files):
-            raw = name.encode("utf-8")
-            f.write(struct.pack("<I", len(raw)) + raw + struct.pack("<Q", len(files[name])))
-            f.write(files[name])
-        f.write(struct.pack("<Q", len(stub)) + b"AEINST01")
+    out = os.path.join(DIST, "AlterEchoInstaller.zip")
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        now = time.localtime()[:6]
+        for name, data in [("Install Alter Echo.bat", bat)] + [("files/" + n, files[n]) for n in sorted(files)]:
+            info = zipfile.ZipInfo(name, now)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, data)
     total = sum(len(v) for v in files.values())
     print("%s: %d files, %.1f MB (payload %.1f MB)" % (out, len(files),
           os.path.getsize(out) / 1e6, total / 1e6))
