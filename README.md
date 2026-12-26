@@ -227,7 +227,7 @@ A controller and the keyboard and mouse work at the same time. Set
 | F | B | Gun smash, roll attack; cancel in menus |
 | Shift | Left stick click | Block while held; Shift+Space rolls |
 | C | White | Block |
-| Q / E | Left / right trigger | Morph to gun form / sword form |
+| Q / E | Left / right trigger | Change form: sword, stealth, gun / the other way round |
 | Mouse wheel, Tab | Black | Next gun |
 | Middle click, R | Right stick click | Time dilation |
 | Enter, Escape | START | Pause; "Done" in the Options menu |
@@ -347,16 +347,30 @@ New Game+ remembers its saves and their tier in `new_game_plus.txt` next to
 
 ### Survival mode
 
-**Survival** in the main menu starts a fight that only ends when Nevin dies.
-He has every upgrade from the start: both forms, the best sword, every gun,
-and all the health and time dilation upgrades. The fight is in Paavo's
-training arena at the end of the prologue, and the enemies come in waves,
-each one bigger than the last, with "Wave" and its number on screen as it
-starts. When Nevin dies, the screen shows the wave you reached and the game
-goes back to the main menu. Nothing is saved, and your saves are not touched.
+**Survival** in the main menu starts a fight that only ends when Nevin dies,
+in the round arena of the first Paavo Echo fight. Nevin has every upgrade from
+the start: both forms, the best sword, every gun, and all the health and time
+dilation upgrades.
 
-This is the first version: one arena, with Plastids. More arenas, with the
-enemies of the later chapters, are planned.
+The enemies come in waves, and every kind in the game turns up:
+
+- **Waves 1 to 9** bring in the ordinary enemies, a new one or two each time,
+  from Plastids to Mimics.
+- **Wave 10** is the first boss, a Paavo Echo. **Wave 15** is Gherran.
+- **Waves 11 to 14** bring in the elites.
+- **After that** each wave is a new mix of everything, bigger and tougher as
+  it goes on, and every fifth wave has a boss: two at once from wave 20 on,
+  except every third time, which is Gherran alone.
+
+Clearing a wave gives some health back, more after a boss. Falling off the
+arena costs a quarter of it. When Nevin dies, the screen shows the wave you
+reached and the game goes back to the main menu. Nothing is saved, and your
+saves are not touched.
+
+A level in the game only holds the enemies its own story needs, so setup makes
+one with all of them from your own copy: `TDATA/Survival.clf` in the game
+folder, 59 MB. Your game's files are only read. If the file is missing,
+survival still runs, with the three kinds of enemy the arena has.
 
 ## Troubleshooting
 

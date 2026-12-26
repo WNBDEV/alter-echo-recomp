@@ -227,6 +227,15 @@ def link_game(game):
         os.symlink(game, link)
 
 
+def survival_level(py):
+    """Survival mode's level file, from the player's own files. Survival works
+    without it, with fewer enemies, so a failure here stops nothing."""
+    say("Making survival mode's level file")
+    if subprocess.call([py, os.path.join(P, "tools", "make_survival_level.py"),
+                        os.path.join(P, "game")]) != 0:
+        print("carrying on: survival will only have the arena's own enemies")
+
+
 # ---- translation (what tools/regen_modules.sh did) ----------------------
 
 def run_logged(cmd, cwd, log):
@@ -471,7 +480,7 @@ def translation_key(proj, toolkit):
             add("toolkit/" + rel, f.read())
     for rel in ("tools", "seed_functions.json") + tuple("src/" + f for f in MANUAL_WRAPS):
         for r, full in _files(proj, rel):
-            if r != "tools/setup_game.py":
+            if r not in ("tools/setup_game.py", "tools/make_survival_level.py"):
                 with open(full, "rb") as f:
                     add("project/" + r, f.read())
     add("setup_game.py", _translation_source(os.path.join(proj, "tools", "setup_game.py")))
@@ -600,6 +609,7 @@ def main():
     else:
         game = src
     link_game(game)
+    survival_level(py)
 
     key = translation_key(P, T)
     if _translated(P) and os.path.isfile(_stamp(P)) and open(_stamp(P)).read().strip() == key:

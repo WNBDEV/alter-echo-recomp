@@ -99,48 +99,33 @@ to pick, and nothing written back to your saves. It starts from its own main
 menu entry, with no setting. Dying shows how far you got (wave reached, time)
 and goes back to the main menu. It uses the enemies each arena already has.
 
-**Decided (10 Nov 2026): floors, like Bloody Palace.** An area can only spawn
-the enemy types it loads, and Paavo Echo's boss arena (L05_A3, the first pick)
-has no Plastids. So the floors are Paavo's training sessions, the "Master"
-area that ends each chapter, in story order, each with a few waves: L00
-(Plastids, 10 spawners), L01 (Plastids, gun drones), L02 (+ a gunpod), L03
-(Deflectors, an Armadillo), L04 (Stone, MultiStage), L06 (Armadillos,
-Deflectors, gun drones), L08 (Mimic, Stone, MultiStage). The Paavo Echo arenas
-(L05_A3, with Armadillos, gunpods and gun drones; L07_A3, with Arana) come
-last, like Bloody Palace's boss floors. After the last floor it starts again
-with every hit on Nevin harder each lap (New Game+'s damage code).
+**Decided (25 Dec 2026): one arena, every enemy, then bosses.** L00_Master,
+the first version's arena (fix 79), was too cramped, and so was the plan of a
+floor for each training area. Survival is fought in Paavo Echo's arena
+(L05_A3), with every enemy in the game over the waves and bosses after enough
+of them.
 
-**Built: the first floor** (fix 79 in [DEVLOG.md](DEVLOG.md); 10 Nov 2026, not
-yet played by hand). **Survival** on the main menu (the cut Secrets entry)
-starts the game the way Start Game does, with every upgrade, in L00_Master.
-The level script gets only the area's start, so no story plays; Nevin is
-moved to where the story's fight starts, and survival runs the waves through
-the area's own ten Plastid spawners: "Wave N" on screen, each spawner making N
-Plastids (10, 20, 30 in all, at most ten at once), "Wave N cleared", four
-seconds' rest. When Nevin dies: "You reached wave N", then the pause menu's
-way out (unload the area) to the main menu. How the pieces work is in
-`src/extras/survival.c`.
+**Built** (fix 83 in [DEVLOG.md](DEVLOG.md); 25 Dec 2026, played by hand as
+far as wave 12): `tools/make_survival_level.py` makes the arena's level
+file with the other enemies added, setup runs it, and `src/extras/survival.c`
+has the waves in one table (`WAVES`, then `draw_wave`).
 
 **Next:**
-- **Play it** and tune the waves: how many each, how fast they grow, the
-  rest between them.
-- **The other floors.** Each training arena's level script names its
-  spawners and moves Nevin to the fight's spot, and the floors' script entry
-  points are already hooked: each floor needs those two from its script, and
-  a level change between floors (`SA_Script_ChangeLevel` style, through the
-  loading menu as the first floor does).
+- **Play it** and tune it: how many of each, how fast it grows, the health
+  given back, how hard Gherran's order of attacks is.
 - **A wave and time counter on screen** for the whole run (now the wave shows
   only as it starts), and the time on the end screen.
 - **The end screen** is the game's own death screen with "You reached wave
   N" over it; it still says "Press A to continue" and leaves on its own after
   six seconds.
+- **More bosses.** The gateway boss (L09_A7) and the last one (L09_A8) are
+  run piece by piece by their own levels' scripts: spawned in the arena they
+  only stand there or don't show. Arana, whose object can be spawned, is
+  Nevin's ally and doesn't fight.
 - **Small things:** the money counter still counts up; whether Survival shows
-  from the start or, like New Game+, only once the game is finished.
-- **Boss floors:** the Paavo Echo fights are scripted boss fights with
-  cutscenes; keeping their own script from starting the fight, or using it as
-  the floor's last wave, is still to work out. The engine can also create an
-  enemy of any type the area loads anywhere (`SA_Obj_CreateObject`), for more
-  spawn points than the arena has.
+  from the start or, like New Game+, only once the game is finished; the Stone
+  Drones and Armadillos have no streaks behind their swings here (the engine
+  has room for 128, see the level tool).
 
 ## Performance
 
