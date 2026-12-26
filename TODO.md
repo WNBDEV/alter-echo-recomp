@@ -176,6 +176,17 @@ that spot with that log.
 for every sample read). It's an easy speed-up, but only worth doing if audio CPU
 time ever matters.
 
+### The game's thread sometimes does five times the work
+
+Found 26 Dec 2026, cause unknown. With nobody moving in L05_A1, the game's
+thread took 16 million instructions a frame in most runs and 74-84 million in
+about one in four, from start-up and for ten seconds or more, then usually fell
+back. It is not a slower clock, and the same functions lead both profiles
+(`sub_00075480` first), so a loop seems to go round again in the frame's spare
+time. It was seen in a test build that draws nothing, on Linux; whether it
+happens in normal play, or in fights, is the first thing to check:
+`RECOMP_FRAME_STATS=1` shows it as `title: CPU` at 7-10 ms a frame, not 2.
+
 ## Polish
 
 ### Thin lines in the health bar
